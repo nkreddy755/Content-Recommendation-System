@@ -1,0 +1,41 @@
+{
+  "spark": {
+    "master": "local[*]",
+    "appName": "ContentRecommendation",
+    "driver_memory": "2g",
+    "executor_memory": "2g",
+    "sql_shuffle_partitions": 4,
+    "log_level": "WARN"
+  },
+  "model": {
+    "num_features": 1000,
+    "similarity_threshold": 0.3,
+    "default_recommendations": 5,
+    "max_recommendations": 100,
+    "accuracy_target": 0.90
+  },
+  "data": {
+    "raw_data_path": "data/raw/",
+    "processed_data_path": "data/processed/",
+    "batch_size": 32,
+    "validation_split": 0.8
+  },
+  "api": {
+    "host": "0.0.0.0",
+    "port": 5000,
+    "debug": false,
+    "threaded": true
+  },
+  "logging": {
+    "level": "INFO",
+    "log_file": "logs/recommendation_system.log",
+    "api_log_file": "logs/api.log",
+    "format": "%(asctime)s - %(levelname)s - %(message)s"
+  },
+  "performance": {
+    "enable_caching": true,
+    "cache_size": 1000,
+    "enable_metrics": true,
+    "metrics_output_path": "logs/metrics.json"
+  }
+}

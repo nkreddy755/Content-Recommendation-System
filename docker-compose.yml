@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  recommendation-api:
+    build: .
+    container_name: content-recommendation-system
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    networks:
+      - recommendation-network
+
+networks:
+  recommendation-network:
+    driver: bridge
